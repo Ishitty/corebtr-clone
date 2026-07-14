@@ -15,7 +15,7 @@ export default function App() {
 
   useEffect(() => {
     const elements = document.querySelectorAll(
-      ".intro, .programs, .classroom, .why-banner, .features, .mentors, .registration, .join"
+      ".intro, .programs, .classroom, .why-banner, .features, .mentors, .registration, .join",
     );
 
     const observer = new IntersectionObserver(
@@ -30,7 +30,7 @@ export default function App() {
       {
         threshold: 0.12,
         rootMargin: "0px 0px -60px 0px",
-      }
+      },
     );
 
     elements.forEach((element) => {
@@ -140,9 +140,7 @@ export default function App() {
               Core<span>BTR</span> NEET PG T&amp;D Bootcamp Schedule
             </h2>
 
-            <button onClick={() => setModal("schedule")}>
-              Check Schedule
-            </button>
+            <button onClick={() => setModal("schedule")}>Check Schedule</button>
           </div>
         </section>
 
@@ -160,9 +158,7 @@ export default function App() {
 
           <h3>Start Your Transformation with CoreBTR Bootcamp</h3>
 
-          <button onClick={() => setModal("join")}>
-            Join the Bootcamp
-          </button>
+          <button onClick={() => setModal("join")}>Join the Bootcamp</button>
         </section>
       </main>
 
@@ -192,23 +188,61 @@ export default function App() {
           className="modal-form"
           onSubmit={(e) => {
             e.preventDefault();
+
+            if (!e.currentTarget.checkValidity()) {
+              e.currentTarget.reportValidity();
+              return;
+            }
+
             alert("Registration enquiry submitted.");
+            e.currentTarget.reset();
             closeModal();
           }}
         >
           <label>
             Full name
-            <input required placeholder="Enter your name" />
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+              minLength={5}
+              pattern="[A-Za-z][A-Za-z.'-]{1,}\s+[A-Za-z][A-Za-z\s.'-]{1,}"
+              title="Please enter your first and last name."
+              autoComplete="name"
+            />
           </label>
 
           <label>
             Email
-            <input required type="email" placeholder="you@example.com" />
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autoComplete="email"
+            />
           </label>
 
           <label>
             Phone
-            <input required type="tel" placeholder="+91..." />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter 10-digit phone number"
+              required
+              inputMode="numeric"
+              pattern="[0-9]{10}"
+              minLength={10}
+              maxLength={10}
+              title="Please enter exactly 10 digits."
+              autoComplete="tel"
+              onInput={(e) => {
+                e.currentTarget.value = e.currentTarget.value
+                  .replace(/\D/g, "")
+                  .slice(0, 10);
+              }}
+            />
           </label>
 
           <button type="submit">Submit Enquiry</button>
@@ -279,11 +313,7 @@ export default function App() {
         >
           <label>
             Your question
-            <textarea
-              required
-              rows="5"
-              placeholder="Write your question..."
-            />
+            <textarea required rows="5" placeholder="Write your question..." />
           </label>
 
           <button type="submit">Send Message</button>
